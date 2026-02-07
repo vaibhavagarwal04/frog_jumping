@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Frog Jump - Dynamic Programming Game</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>🐸 Frog Jump Game</h1>
+                <p class="subtitle">Dynamic Programming Visualization</p>
+            </header>
+
+            <main>
+                <div class="game-section">
+                    <h2>Game Mode</h2>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label for="numSteps">Number of Lily Pads:</label>
+                            <input
+                                type="number"
+                                id="numSteps"
+                                min="5"
+                                max="15"
+                                value="7"
+                            />
+                            <button id="startBtn" class="btn btn-primary">
+                                Start Game
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="game-area">
+                        <div class="lily-pad-container" id="gameBoard">
+                            <!-- Lily pads will be generated here -->
+                        </div>
+                        <div class="frog-position" id="frogPosition">🐸</div>
+                    </div>
+
+                    <div class="game-info">
+                        <div class="info-box">
+                            <p>
+                                <strong>Current Position:</strong>
+                                <span id="currentPos">0</span>
+                            </p>
+                            <p>
+                                <strong>Moves Taken:</strong>
+                                <span id="moveCount">0</span>
+                            </p>
+                            <p>
+                                <strong>Status:</strong>
+                                <span id="gameStatus">Ready</span>
+                            </p>
+                        </div>
+                        <div class="jump-buttons">
+                            <button id="jump1Btn" class="btn btn-jump" disabled>
+                                Jump 1 Step
+                            </button>
+                            <button id="jump2Btn" class="btn btn-jump" disabled>
+                                Jump 2 Steps
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dp-section">
+                    <h2>Dynamic Programming Solution</h2>
+                    <div class="dp-info">
+                        <p>
+                            <strong>Problem:</strong> Find the minimum number of
+                            jumps to reach the end.
+                        </p>
+                        <p>
+                            <strong>Rule:</strong> The frog can jump 1 or 2
+                            steps at a time.
+                        </p>
+                    </div>
+
+                    <div class="dp-table-container">
+                        <table class="dp-table" id="dpTable">
+                            <thead>
+                                <tr>
+                                    <th>Position</th>
+                                    <th>Min Jumps</th>
+                                    <th>Ways</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dpTableBody">
+                                <!-- DP table will be generated here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="optimal-path">
+                        <p>
+                            <strong>Optimal Path:</strong>
+                            <span id="optimalPath">--</span>
+                        </p>
+                        <p>
+                            <strong>Minimum Jumps Needed:</strong>
+                            <span id="minJumps">--</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="explanation-section">
+                    <h2>How Dynamic Programming Works</h2>
+                    <div class="explanation">
+                        <h3>Algorithm Explanation</h3>
+                        <p>
+                            <strong>Base Case:</strong> At position 0, we need 0
+                            jumps. There's 1 way to reach position 0.
+                        </p>
+                        <p><strong>Recurrence Relation:</strong></p>
+                        <ul>
+                            <li>
+                                <code
+                                    >minJumps[i] = 1 + min(minJumps[i-1],
+                                    minJumps[i-2])</code
+                                >
+                            </li>
+                            <li>
+                                <code>ways[i] = ways[i-1] + ways[i-2]</code>
+                            </li>
+                        </ul>
+                        <p>
+                            <strong>Explanation:</strong> To reach position i,
+                            we can come from position i-1 (1 jump) or i-2 (1
+                            jump). We choose the path with fewer total jumps.
+                        </p>
+
+                        <h3>Complexity Analysis</h3>
+                        <ul>
+                            <li>
+                                <strong>Time Complexity:</strong> O(n) - We
+                                compute each position once
+                            </li>
+                            <li>
+                                <strong>Space Complexity:</strong> O(n) - We
+                                store results for each position
+                            </li>
+                        </ul>
+
+                        <h3>Real-world Applications</h3>
+                        <ul>
+                            <li>
+                                Robot path planning with limited jump distances
+                            </li>
+                            <li>Game AI movement optimization</li>
+                            <li>Network routing with constrained hops</li>
+                            <li>Physical movement constraints in games</li>
+                        </ul>
+                    </div>
+                </div>
+            </main>
+
+            <footer>
+                <p>🐸 Interactive Dynamic Programming Learning Tool</p>
+            </footer>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
